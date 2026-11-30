@@ -3,9 +3,6 @@ config:
   warningsAsErrors: true
   checkExhaustiveness: true
 
-processors:
-  active: false
-
 console-reports:
   active: true
   exclude:
@@ -86,10 +83,6 @@ complexity:
   NestedBlockDepth:
     active: true
     allowedDepth: 6
-  NestedScopeFunctions:
-    active: false
-  ReplaceSafeCallChainWithRun:
-    active: false
   StringLiteralDuplication:
     active: false
     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/iosTest/**']
@@ -117,6 +110,8 @@ coroutines:
     active: false
   InjectDispatcher:
     active: true
+  MissingStackTraceRecoverable:
+    active: false
   RedundantSuspendModifier:
     active: true
   SleepInsteadOfDelay:
@@ -320,13 +315,6 @@ naming:
 
 performance:
   active: true
-  ArrayPrimitive:
-    active: true
-  CouldBeSequence:
-    active: true
-  ForEachOnRange:
-    active: true
-    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/iosTest/**']
   SpreadOperator:
     active: false
     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/iosTest/**']
@@ -334,6 +322,8 @@ performance:
     active: true
   UnnecessaryPartOfBinaryExpression:
     active: true
+  UnnecessarySubjectlessWhen:
+    active: false
   UnnecessaryTemporaryInstantiation:
     active: true
   UnnecessaryTypeCasting:
@@ -347,13 +337,7 @@ potential-bugs:
     active: true
   CastToNullableType:
     active: true
-  CharArrayToStringCall:
-    active: true
   Deprecation:
-    active: true
-  DontDowncastCollectionTypes:
-    active: true
-  DoubleMutabilityForCollection:
     active: true
   ElseCaseInsteadOfExhaustiveWhen:
     active: true
@@ -361,11 +345,16 @@ potential-bugs:
     active: false
   EqualsWithHashCodeExist:
     active: true
+  EqualsWithHashCodeUseSameFields:
+    active: false
+    allowHashCodeSubset: false
   ExitOutsideMain:
     active: false
   ExplicitGarbageCollectionCall:
     active: true
   HasPlatformType:
+    active: false
+  IgnoredJavaDefaultMethod:
     active: false
   IgnoredReturnValue:
     active: false
@@ -379,23 +368,15 @@ potential-bugs:
     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/iosTest/**']
   InvalidRange:
     active: true
-  IteratorHasNextCallsNextMethod:
-    active: true
-  IteratorNotThrowingNoSuchElementException:
-    active: true
   LateinitUsage:
     active: false
     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/iosTest/**']
     ignoreAnnotated: []
     ignoreOnClassesPattern: ''
-  MapGetWithNotNullAssertionOperator:
-    active: true
   MissingPackageDeclaration:
     active: true
   MissingSuperCall:
     active: true
-  MissingUseCall:
-    active: false # https://github.com/detekt/detekt/issues/8600
   NullCheckOnMutableProperty:
     active: true
   NullableToStringCall:
@@ -459,6 +440,77 @@ potential-bugs:
   WrongEqualsTypeParameter:
     active: true
 
+standard-library:
+  active: true
+  AlsoCouldBeApply:
+    active: true
+  ArrayPrimitive:
+    active: true
+  CharArrayToStringCall:
+    active: true
+  CouldBeSequence:
+    active: true
+  DontDowncastCollectionTypes:
+    active: true
+  DoubleMutabilityForCollection:
+    active: true
+  ForEachOnRange:
+    active: true
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/iosTest/**']
+  IteratorHasNextCallsNextMethod:
+    active: true
+  IteratorNotThrowingNoSuchElementException:
+    active: true
+  MapGetWithNotNullAssertionOperator:
+    active: true
+  MissingUseCall:
+    active: false # https://github.com/detekt/detekt/issues/8600
+  MultilineRawStringIndentation:
+    active: true
+    indentSize: 0
+  NestedScopeFunctions:
+    active: false
+  RedundantHigherOrderMapUsage:
+    active: true
+  ReplaceSafeCallChainWithRun:
+    active: false
+  TrimMultilineRawString:
+    active: true
+  UnnecessaryAny:
+    active: true
+  UnnecessaryApply:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UnnecessaryLet:
+    active: true
+  UnnecessaryReversed:
+    active: true
+  UseAnyOrNoneInsteadOfFind:
+    active: true
+  UseCheckNotNull:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseEmptyCounterpart:
+    active: true
+  UseIfEmptyOrIfBlank:
+    active: true
+  UseIsNullOrEmpty:
+    active: true
+  UselessCallOnNotNull:
+    active: true
+  UseLet:
+    active: true
+  UseOrEmpty:
+    active: true
+  UseRequire:
+    active: true
+  UseRequireNotNull:
+    active: true
+  UseSumOfInsteadOfFlatMapSize:
+    active: true
+
 style:
   active: true
   AbstractClassCanBeConcreteClass:
@@ -466,8 +518,8 @@ style:
     ignoreAnnotated: ['dagger.Module']
   AbstractClassCanBeInterface:
     active: true
-  AlsoCouldBeApply:
-    active: true
+  AvoidDollarLiteralInterpolation:
+    active: false
   BracesOnIfStatements:
     active: true
   BracesOnWhenStatements:
@@ -476,6 +528,8 @@ style:
     multiLine: 'necessary'
   ClassOrdering:
     active: true
+  CollapseAnnotationUseSiteTargets:
+    active: false
   CollapsibleIfStatements:
     active: false
   CanBeNonNullable:
@@ -529,6 +583,9 @@ style:
   ForbiddenOptIn:
     active: true
     markerClasses: []
+  ForbiddenSuperclass:
+    active: false
+    parentClasses: []
   ForbiddenSuppress:
     active: true
     rules: []
@@ -571,9 +628,6 @@ style:
     active: true
   MultilineLambdaItParameter:
     active: true
-  MultilineRawStringIndentation:
-    active: true
-    indentSize: 0
   NestedClassesVisibility:
     active: true
   NewLineAtEndOfFile:
@@ -584,6 +638,8 @@ style:
     active: true
   ObjectLiteralToLambda:
     active: true
+  OneTopLevelClassOrObjectPerFile:
+    active: false
   OptionalAbstractKeyword:
     active: true
   OptionalUnit:
@@ -595,8 +651,6 @@ style:
   RedundantConstructorKeyword:
     active: true
   RedundantExplicitType:
-    active: true
-  RedundantHigherOrderMapUsage:
     active: true
   RedundantVisibilityModifier:
     active: false
@@ -621,32 +675,24 @@ style:
     # excludeGuardClauses: true
   TrailingWhitespace:
     active: true
-  TrimMultilineRawString:
-    active: true
   UnderscoresInNumericLiterals:
     active: true
     acceptableLength: 4
-  UnnecessaryAny:
-    active: true
-  UnnecessaryApply:
-    active: true
   UnnecessaryBackticks:
     active: true
   UnnecessaryBracesAroundTrailingLambda:
     active: true
-  UnnecessaryFilter:
-    active: true
+  UnnecessaryChainedSafeCall:
+    active: false
+  UnnecessaryCompanionObjectAccess:
+    active: false
   UnnecessaryFullyQualifiedName:
     active: true
   UnnecessaryInheritance:
     active: true
   UnnecessaryInnerClass:
     active: true
-  UnnecessaryLet:
-    active: true
   UnnecessaryParentheses:
-    active: true
-  UnnecessaryReversed:
     active: true
   UnusedImport:
     active: true
@@ -663,38 +709,14 @@ style:
   UnusedVariable:
     active: true
     allowedNames: 'ignored|_'
-  UseAnyOrNoneInsteadOfFind:
-    active: true
   UseArrayLiteralsInAnnotations:
-    active: true
-  UseCheckOrError:
-    active: true
-  UseCheckNotNull:
     active: true
   UseDataClass:
     active: false
     ignoreAnnotated: []
     allowVars: false
-  UseEmptyCounterpart:
-    active: true
-  UseIfEmptyOrIfBlank:
-    active: true
   UseIfInsteadOfWhen:
     active: false
-  UseIsNullOrEmpty:
-    active: true
-  UseLet:
-    active: true
-  UseOrEmpty:
-    active: true
-  UseRequire:
-    active: true
-  UseRequireNotNull:
-    active: true
-  UseSumOfInsteadOfFlatMapSize:
-    active: true
-  UselessCallOnNotNull:
-    active: true
   UtilityClassWithPublicConstructor:
     active: true
   VarCouldBeVal:
