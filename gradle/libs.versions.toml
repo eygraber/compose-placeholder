@@ -9,7 +9,7 @@ android-sdk-min = "24"
 composeJetbrains = "1.13.0"
 composeMaterial3Jetbrains = "1.13.0"
 
-conventions = "0.0.106"
+conventions = "0.0.107"
 
 detekt = "2.0.0-alpha.7"
 detektCompose = "0.6.10"
@@ -18,7 +18,7 @@ dokka = "2.3.0"
 
 imageLoader = "1.10.0"
 
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 kotest = "6.2.7"
 
