@@ -27,7 +27,8 @@ gradleConventionsDefaults {
     sdkVersions(
       compileSdk = libs.versions.android.sdk.compile,
       targetSdk = libs.versions.android.sdk.target,
-      minSdk = libs.versions.android.sdk.min
+      minSdk = libs.versions.android.sdk.min,
+      compileSdkMinor = libs.versions.android.sdk.compileMinor,
     )
   }
 
