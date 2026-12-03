@@ -46,7 +46,7 @@ dependencyResolutionManagement {
 }
 
 plugins {
-  id("com.eygraber.conventions.settings") version "0.0.106"
+  id("com.eygraber.conventions.settings") version "0.0.107"
   id("com.gradle.develocity") version "4.6.1"
 }
 
