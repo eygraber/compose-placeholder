@@ -2,8 +2,9 @@
 agp = "9.5.3"
 
 android-sdk-compile = "37"
+android-sdk-compileMinor = "1"
 android-sdk-target = "37"
-android-sdk-min = "23"
+android-sdk-min = "24"
 
 composeJetbrains = "1.13.0"
 composeMaterial3Jetbrains = "1.9.0"
