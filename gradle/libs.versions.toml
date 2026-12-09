@@ -14,7 +14,7 @@ conventions = "0.0.107"
 detekt = "2.0.0-alpha.7"
 detektCompose = "0.6.10"
 
-dokka = "2.3.0"
+dokka = "2.3.1"
 
 imageLoader = "1.10.0"
 
